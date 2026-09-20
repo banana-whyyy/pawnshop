@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Залоговые предметы</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <div>
+                <h1>Залоговые предметы</h1>
+                <p>Просмотр предметов, зарегистрированных в ломбарде</p>
+            </div>
+            <div class="header-actions">
+                <a class="button button-secondary" href="/report">
+                    Открыть отчёт
+                </a>
+
+                <a class="button button-primary" href="/items/new">
+                    Добавить предмет
+                </a>
+            </div>
+        </header>
+
+        <section class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Наименование</th>
+                        <th>Категория</th>
+                        <th>Оценочная стоимость</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.category_name }}</td>
+                        <td>{{ "%.2f"|format(item.appraised_value) }} ₽</td>
+                        <td>
+                            <span class="status status-{{ item.status }}">
+                                {{ item.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a
+                                class="button button-secondary button-small"
+                                href="/items/{{ item.id }}/edit"
+                            >
+                                Изменить
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            Залоговые предметы отсутствуют
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

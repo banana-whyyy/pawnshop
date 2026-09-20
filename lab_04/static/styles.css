@@ -1,0 +1,291 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+    background: #f3f4f6;
+}
+
+.container {
+    width: min(1100px, calc(100% - 40px));
+    margin: 40px auto;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.page-header p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 5%);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    color: #374151;
+    background: #f9fafb;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-stored {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.status-redeemed {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.status-sold {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.status-forfeited {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.empty {
+    text-align: center;
+    color: #6b7280;
+}
+
+.page-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.form-container {
+    max-width: 720px;
+}
+
+.form-card {
+    padding: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    font: inherit;
+    color: #1f2937;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 7px;
+}
+
+.button-primary {
+    color: white;
+    background: #2563eb;
+}
+
+.button-primary:hover {
+    background: #1d4ed8;
+}
+
+.button-secondary {
+    color: #374151;
+    background: white;
+    border-color: #d1d5db;
+}
+
+.button-small {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.header-actions,
+.report-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.report-container {
+    max-width: 1100px;
+}
+
+.report-actions {
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+
+.report-header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.report-header h1 {
+    margin: 6px 0 8px;
+    font-size: 30px;
+}
+
+.report-header p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.report-organization {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.report-summary div {
+    padding: 18px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+}
+
+.report-summary span {
+    display: block;
+    margin-bottom: 7px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.report-summary strong {
+    font-size: 20px;
+}
+
+.report-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        color: black;
+        background: white;
+    }
+
+    .no-print {
+        display: none;
+    }
+
+    .report-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .report-summary div,
+    .card {
+        box-shadow: none;
+    }
+
+    .report-summary div {
+        border: 1px solid #bfc3c9;
+    }
+
+    th,
+    td {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}

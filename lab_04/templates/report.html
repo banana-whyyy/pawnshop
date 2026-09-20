@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт по залоговым предметам</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+    <main class="container report-container">
+        <nav class="report-actions no-print">
+            <a class="button button-secondary" href="/items">
+                Вернуться к списку
+            </a>
+
+            <button
+                class="button button-primary"
+                type="button"
+                onclick="window.print()"
+            >
+                Печать отчёта
+            </button>
+        </nav>
+
+        <header class="report-header">
+            <p class="report-organization">Ломбард</p>
+            <h1>Отчёт по залоговым предметам</h1>
+            <p>Состояние базы данных на {{ report_date }}</p>
+        </header>
+
+        <section class="report-summary">
+            <div>
+                <span>Количество предметов</span>
+                <strong>{{ statistics.items_count }}</strong>
+            </div>
+
+            <div>
+                <span>Общая стоимость</span>
+                <strong>
+                    {{ "%.2f"|format(statistics.total_value) }} ₽
+                </strong>
+            </div>
+
+            <div>
+                <span>Средняя стоимость</span>
+                <strong>
+                    {{ "%.2f"|format(statistics.average_value) }} ₽
+                </strong>
+            </div>
+        </section>
+
+        <section class="card report-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Наименование</th>
+                        <th>Категория</th>
+                        <th>Стоимость</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.category_name }}</td>
+                        <td>
+                            {{ "%.2f"|format(item.appraised_value) }} ₽
+                        </td>
+                        <td>{{ status_labels[item.status] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <footer class="report-footer">
+            <p>Отчёт сформирован автоматически</p>
+            <p>Дата формирования: {{ report_date }}</p>
+        </footer>
+    </main>
+</body>
+</html>
