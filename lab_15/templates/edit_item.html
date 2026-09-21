@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Редактирование предмета</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='/styles.css') }}"
+    >
+</head>
+<body>
+    <main class="container form-container">
+        <h1>Редактирование предмета</h1>
+
+        <form
+            class="edit-form"
+            method="post"
+            action="/items/{{ item.id }}/edit"
+        >
+            <div class="field">
+                <label for="name">Наименование</label>
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    value="{{ item.name }}"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="description">Описание</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                >{{ item.description or "" }}</textarea>
+            </div>
+
+            <div class="field">
+                <label for="appraised_value">
+                    Оценочная стоимость
+                </label>
+                <input
+                    id="appraised_value"
+                    type="number"
+                    name="appraised_value"
+                    value="{{ item.appraised_value }}"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="category_id">Категория</label>
+                <select
+                    id="category_id"
+                    name="category_id"
+                    required
+                >
+                    {% for category in categories %}
+                        <option
+                            value="{{ category.id }}"
+                            {% if category.id == item.category_id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">
+                    Сохранить изменения
+                </button>
+
+                <a class="reset-button" href="/">
+                    Отмена
+                </a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
