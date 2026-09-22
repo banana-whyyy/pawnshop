@@ -56,13 +56,14 @@ async def get_items(
             ON item_categories.id = pledged_items.category_id
     """
 
+    conditions = ["pledged_items.status <> 'sold'"]
     parameters = []
 
     if search:
-        query += """
-            WHERE pledged_items.name ILIKE %s
-        """
+        conditions.append("pledged_items.name ILIKE %s")
         parameters.append(f"%{search}%")
+
+    query += " WHERE " + " AND ".join(conditions)
 
     query += f"""
         ORDER BY {sort_column} {sort_order}
@@ -102,6 +103,7 @@ async def get_items(request: Request):
             FROM pledged_items
             JOIN item_categories
                 ON item_categories.id = pledged_items.category_id
+            WHERE pledged_items.status <> 'sold'
             ORDER BY pledged_items.id
             LIMIT 5;
             """
@@ -112,6 +114,47 @@ async def get_items(request: Request):
         request=request,
         name="items.html",
         context={"items": items},
+    )
+
+
+@app.get(
+    "/items/{item_id}",
+    response_class=HTMLResponse,
+)
+async def item_detail(
+    request: Request,
+    item_id: int,
+):
+    async with await get_connection() as connection:
+        cursor = await connection.execute(
+            """
+            SELECT
+                pledged_items.id,
+                pledged_items.name,
+                pledged_items.description,
+                pledged_items.appraised_value,
+                pledged_items.status,
+                item_categories.name AS category_name
+            FROM pledged_items
+            JOIN item_categories
+                ON item_categories.id = pledged_items.category_id
+            WHERE pledged_items.id = %s
+                AND pledged_items.status <> 'sold';
+            """,
+            (item_id,),
+        )
+        item = await cursor.fetchone()
+
+    if item is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Предмет не найден",
+        )
+
+    return templates.TemplateResponse(
+        request=request,
+        name="item_detail.html",
+        context={"item": item},
     )
 
 @app.get(

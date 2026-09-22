@@ -3,105 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Заложенные предметы</title>
-
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', path='/styles.css') }}"
-    >
+    <title>Каталог залогового имущества</title>
+    <link rel="stylesheet" href="/static/styles.css?v=6">
 </head>
 <body>
-    <main class="container">
-        <h1>Заложенные предметы</h1>
-        <form class="filters" method="get" action="/">
-            <div class="field">
-                <label for="search">Поиск по наименованию</label>
-                <input
-                    id="search"
-                    type="text"
-                    name="search"
-                    value="{{ search }}"
-                    placeholder="Введите название"
-                >
-            </div>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/">
+                <span class="brand-mark">Л</span>
+                <span><strong>Городской ломбард</strong><small>Система учёта залогового имущества</small></span>
+            </a>
+            <span class="header-label">Каталог предметов</span>
+        </div>
+    </header>
 
+    <main class="page-shell">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Залоговый фонд</p>
+                <h1>Каталог заложенных предметов</h1>
+                <p class="hero-text">Просмотр, поиск и редактирование имущества, принятого ломбардом.</p>
+            </div>
+            <div class="item-counter"><strong>{{ items | length }}</strong><span>предметов на странице</span></div>
+        </section>
+
+        <form class="filters" method="get" action="/">
+            <div class="field search-field">
+                <label for="search">Поиск по наименованию</label>
+                <input id="search" type="text" name="search" value="{{ search }}" placeholder="Например, ноутбук">
+            </div>
             <div class="field">
                 <label for="sort">Сортировать по</label>
                 <select id="sort" name="sort">
-                    <option value="id" {% if sort == "id" %}selected{% endif %}>
-                        Коду
-                    </option>
-
-                    <option value="name" {% if sort == "name" %}selected{% endif %}>
-                        Наименованию
-                    </option>
-
-                    <option
-                        value="appraised_value"
-                        {% if sort == "appraised_value" %}selected{% endif %}
-                    >
-                        Стоимости
-                    </option>
+                    <option value="id" {% if sort == "id" %}selected{% endif %}>Коду</option>
+                    <option value="name" {% if sort == "name" %}selected{% endif %}>Наименованию</option>
+                    <option value="appraised_value" {% if sort == "appraised_value" %}selected{% endif %}>Стоимости</option>
                 </select>
             </div>
-
             <div class="field">
                 <label for="order">Порядок</label>
                 <select id="order" name="order">
-                    <option value="asc" {% if order == "asc" %}selected{% endif %}>
-                        По возрастанию
-                    </option>
-
-                    <option value="desc" {% if order == "desc" %}selected{% endif %}>
-                        По убыванию
-                    </option>
+                    <option value="asc" {% if order == "asc" %}selected{% endif %}>По возрастанию</option>
+                    <option value="desc" {% if order == "desc" %}selected{% endif %}>По убыванию</option>
                 </select>
             </div>
-
-            <button type="submit">Применить</button>
-
-            <a class="reset-button" href="/">Сбросить</a>
+            <div class="filter-actions">
+                <button type="submit">Применить</button>
+                <a class="secondary-button" href="/">Сбросить</a>
+            </div>
         </form>
-        
-        <table>
-            <thead>
-                <tr>
-                    <th>Код</th>
-                    <th>Наименование</th>
-                    <th>Описание</th>
-                    <th>Оценочная стоимость</th>
-                    <th>Категория</th>
-                    <th>Статус</th>
-                    <th>Действия</th>
-                </tr>
-            </thead>
 
-            <tbody>
+        {% if items %}
+            <section class="catalog" aria-label="Каталог заложенных предметов">
                 {% for item in items %}
-                    <tr>
-                        <td>{{ item.id }}</td>
-                        <td>{{ item.name }}</td>
-                        <td>{{ item.description or "—" }}</td>
-                        <td>{{ item.appraised_value }} руб.</td>
-                        <td>{{ item.category_name }}</td>
-                        <td>{{ item.status }}</td>
-                        <td>
-                            <a
-                                class="edit-link"
-                                href="/items/{{ item.id }}/edit"
+                    <article class="item-card">
+                        <div class="item-visual category-{{ item.category_name | lower | replace(' ', '-') }}">
+                            <img
+                                class="item-image"
+                                src="/static/images/items/{{ item.id }}.jpg"
+                                alt="{{ item.name }}"
                             >
-                                Редактировать
-                            </a>
-                        </td>
-                    </tr>
-                {% else %}
-                    <tr>
-                        <td colspan="7">Предметы не найдены</td>
-                    </tr>
+                            <span class="item-code">№ {{ item.id }}</span>
+                        </div>
+                        <div class="item-content">
+                            <div class="card-topline">
+                                <span class="category-name">{{ item.category_name }}</span>
+                                <span class="status status-{{ item.status }}">
+                                    {% if item.status == "stored" %}На хранении
+                                    {% elif item.status == "redeemed" %}Выкуплен
+                                    {% elif item.status == "sold" %}Продан
+                                    {% elif item.status == "forfeited" %}Не выкуплен
+                                    {% else %}{{ item.status }}{% endif %}
+                                </span>
+                            </div>
+                            <h2>{{ item.name }}</h2>
+                            <p class="item-description">{{ item.description or "Описание отсутствует" }}</p>
+                            <div class="card-footer">
+                                <div class="price"><span>Оценочная стоимость</span><strong>{{ item.appraised_value }} ₽</strong></div>
+                                <a class="edit-button" href="/items/{{ item.id }}">Подробнее</a>
+                            </div>
+                        </div>
+                    </article>
                 {% endfor %}
-            </tbody>
-        </table>
+            </section>
+        {% else %}
+            <section class="empty-state">
+                <div class="empty-icon">⌕</div>
+                <h2>Предметы не найдены</h2>
+                <p>Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+                <a class="edit-button" href="/">Показать все предметы</a>
+            </section>
+        {% endif %}
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner"><span>Информационная система ломбарда</span><span>FastAPI · PostgreSQL</span></div>
+    </footer>
 </body>
 </html>

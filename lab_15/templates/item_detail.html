@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item.name }} — Городской ломбард</title>
+    <link rel="stylesheet" href="/static/styles.css?v=6">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/">
+                <span class="brand-mark">Л</span>
+                <span><strong>Городской ломбард</strong><small>Система учёта залогового имущества</small></span>
+            </a>
+            <span class="header-label">Карточка предмета</span>
+        </div>
+    </header>
+
+    <main class="page-shell detail-page">
+        <nav class="breadcrumbs" aria-label="Навигация">
+            <a href="/">Каталог</a>
+            <span>›</span>
+            <span>{{ item.name }}</span>
+        </nav>
+
+        <article class="detail-card">
+            <div class="detail-image-wrap">
+                <img
+                    class="detail-image"
+                    src="/static/images/items/{{ item.id }}.jpg"
+                    alt="{{ item.name }}"
+                >
+                <span class="detail-number">Предмет № {{ item.id }}</span>
+            </div>
+
+            <div class="detail-content">
+                <div class="card-topline">
+                    <span class="category-name">{{ item.category_name }}</span>
+                    <span class="status status-{{ item.status }}">
+                        {% if item.status == "stored" %}На хранении
+                        {% elif item.status == "redeemed" %}Выкуплен
+                        {% elif item.status == "forfeited" %}Не выкуплен
+                        {% else %}{{ item.status }}{% endif %}
+                    </span>
+                </div>
+
+                <h1>{{ item.name }}</h1>
+                <p class="detail-description">{{ item.description or "Описание отсутствует" }}</p>
+
+                <dl class="detail-properties">
+                    <div>
+                        <dt>Категория</dt>
+                        <dd>{{ item.category_name }}</dd>
+                    </div>
+                    <div>
+                        <dt>Статус</dt>
+                        <dd>
+                            {% if item.status == "stored" %}На хранении
+                            {% elif item.status == "redeemed" %}Выкуплен владельцем
+                            {% elif item.status == "forfeited" %}Не выкуплен владельцем
+                            {% else %}{{ item.status }}{% endif %}
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="detail-price">
+                    <span>Оценочная стоимость</span>
+                    <strong>{{ item.appraised_value }} ₽</strong>
+                </div>
+
+                <div class="detail-actions">
+                    <a class="edit-button detail-primary" href="/items/{{ item.id }}/edit">Редактировать</a>
+                    <a class="secondary-button" href="/">Вернуться в каталог</a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner"><span>Информационная система ломбарда</span><span>FastAPI · PostgreSQL</span></div>
+    </footer>
+</body>
+</html>
